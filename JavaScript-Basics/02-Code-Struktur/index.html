@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    alert('Hello'); alert('World');
+    </script>
+
+    <script>
+    alert('Hello'); 
+    alert('World');
+    </script> 
+
+     <script>
+        alert(3 + 1 + 2);
+    </script>
+
+    <script>
+    // If you’re curious to see a concrete example of such an error, check this code out:
+    alert("Hello");
+    [1, 2].forEach(alert);
+    </script>
+
+    <script>
+    // Now let’s remove the semicolon after the alert:
+    alert("Hello")
+
+    [1, 2].forEach(alert);
+    </script>
+
+    <script>
+    // That’s because JavaScript does not assume a semicolon before square brackets [...]. So, the code in the last example is treated as a single statement.
+    // Here’s how the engine sees it:
+    alert("Hello")[1, 2].forEach(alert);
+    </script>
+
+    <script>
+    // Such code will die with an error:
+    /*
+    /* nested comment ?!? */
+    */
+    alert( 'World' );
+    </script>
+</body>
+</html>
